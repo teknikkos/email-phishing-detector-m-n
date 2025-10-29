@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Email Phishing Detector</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Landing Page -->
+    <section id="landingPage" class="landing-page">
+      <div class="landing-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            EMAIL<br>
+            PHISHING<br>
+            DETECTOR
+          </h1>
+          <p class="hero-caption">Advanced AI-powered security analysis</p>
+        </div>
+        <button id="getStartedBtn" class="cta-button">GET STARTED →</button>
+        <div class="scroll-hint">SCROLL TO DISCOVER ↓</div>
+      </div>
+      <div class="hero-bg"></div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section id="showcase" class="showcase-section" style="display: none;">
+      <div class="showcase-container">
+        <div class="showcase-header">
+          <h2 class="showcase-title">HOW IT WORKS</h2>
+          <p class="showcase-subtitle">Advanced AI-powered phishing detection in 3 simple steps</p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="showcase-card">
+            <div class="showcase-number">01</div>
+            <div class="showcase-icon">📧</div>
+            <h3 class="showcase-card-title">Input Email Data</h3>
+            <p class="showcase-card-text">
+              Enter the sender's email, subject line, and email body. You can also paste links or upload a screenshot of the suspicious email.
+            </p>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-number">02</div>
+            <div class="showcase-icon">🤖</div>
+            <h3 class="showcase-card-title">AI Analysis</h3>
+            <p class="showcase-card-text">
+              Our machine learning models analyze the content using pattern recognition, toxicity detection, and semantic analysis to identify phishing indicators.
+            </p>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-number">03</div>
+            <div class="showcase-icon">🎯</div>
+            <h3 class="showcase-card-title">Get Results</h3>
+            <p class="showcase-card-text">
+              Receive a comprehensive risk assessment with a color-coded threat level, detailed explanations, and actionable recommendations.
+            </p>
+          </div>
+        </div>
+
+        <div class="features-section">
+          <h3 class="features-title">DETECTION FEATURES</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <span class="feature-icon">🔍</span>
+              <span class="feature-text">Suspicious keyword detection</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🌐</span>
+              <span class="feature-text">URL & domain analysis</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📊</span>
+              <span class="feature-text">Real-time risk scoring</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🧠</span>
+              <span class="feature-text">Machine learning classification</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📷</span>
+              <span class="feature-text">OCR text extraction</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">⚡</span>
+              <span class="feature-text">Instant analysis results</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-section">
+          <button id="tryDetectorBtn" class="try-btn">TRY THE DETECTOR →</button>
+          <p class="cta-hint">Or use the test buttons on the side to see sample analyses</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phishing Detector -->
+    <main id="detector" class="detector-container" style="display: none;">
+      <!-- Test Sidebar -->
+      <aside class="test-sidebar">
+        <button class="test-btn test-low" data-risk="low" title="Test Low Risk Email">
+          <span class="test-label">LOW RISK</span>
+        </button>
+        <button class="test-btn test-medium" data-risk="medium" title="Test Medium Risk Email">
+          <span class="test-label">MEDIUM RISK</span>
+        </button>
+        <button class="test-btn test-high" data-risk="high" title="Test High Risk Email">
+          <span class="test-label">HIGH RISK</span>
+        </button>
+      </aside>
+
+      <div class="detector-header">
+        <h1 class="detector-title">EMAIL PHISHING DETECTOR</h1>
+        <p class="detector-subtitle">Advanced AI-powered security analysis</p>
+      </div>
+
+      <div class="form-wrapper">
+        <form id="emailForm" autocomplete="off" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="sender">SENDER EMAIL</label>
+              <input
+                id="sender"
+                name="sender"
+                type="email"
+                placeholder="support@example.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">SUBJECT LINE</label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="Your account will be suspended"
+              />
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="body">EMAIL BODY</label>
+            <textarea
+              id="body"
+              name="body"
+              rows="6"
+              placeholder="Paste email content here..."
+            ></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="links">LINKS (OPTIONAL)</label>
+            <input
+              id="links"
+              name="links"
+              type="text"
+              placeholder="http://bit.ly/..., https://example.com/verify"
+            />
+          </div>
+          
+          <div class="upload-section" id="uploadArea">
+            <div class="upload-content">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="upload-title">Upload Screenshot</p>
+              <p class="upload-hint">or press <kbd>Ctrl + V</kbd> to paste</p>
+              <input type="file" id="fileInput" accept="image/*" hidden />
+              <button id="uploadBtn" type="button" class="upload-btn">
+                CHOOSE FILE
+              </button>
+            </div>
+            <img id="preview" alt="Screenshot preview" style="display: none" />
+          </div>
+
+          <div class="actions">
+            <button id="analyzeBtn" type="button" class="btn-primary">ANALYZE EMAIL</button>
+            <button id="clearBtn" type="button" class="btn-secondary">
+              CLEAR
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <section id="result" class="result-panel">
+        <div class="result-content">
+          <h2 id="label" class="result-title">No analysis yet</h2>
+          <p id="explain" class="result-text">Enter an email or upload a screenshot to start.</p>
+        </div>
+        
+        <!-- Share Results Section -->
+        <div id="shareSection" class="share-section" style="display: none;">
+          <button id="shareBtn" class="share-btn">
+            <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            SHARE RESULTS
+          </button>
+          
+          <div id="shareMenu" class="share-menu" style="display: none;">
+            <div class="share-menu-header">Export & Share</div>
+            <button class="share-option" data-action="copy-text">
+              <span class="share-option-icon">📋</span>
+              <div class="share-option-content">
+                <div class="share-option-title">Copy as Text</div>
+                <div class="share-option-desc">Plain text report</div>
+              </div>
+            </button>
+            <button class="share-option" data-action="download-pdf">
+              <span class="share-option-icon">📄</span>
+              <div class="share-option-content">
+                <div class="share-option-title">Download PDF</div>
+                <div class="share-option-desc">Formatted report</div>
+              </div>
+            </button>
+            <button class="share-option" data-action="copy-link">
+              <span class="share-option-icon">🔗</span>
+              <div class="share-option-content">
+                <div class="share-option-title">Copy Shareable Link</div>
+                <div class="share-option-desc">Share via URL</div>
+              </div>
+            </button>
+            <button class="share-option" data-action="screenshot">
+              <span class="share-option-icon">📸</span>
+              <div class="share-option-content">
+                <div class="share-option-title">Save as Image</div>
+                <div class="share-option-desc">PNG screenshot</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- API Configuration Panel (hidden by default) -->
+      <details id="apiConfig" style="margin-top: 20px; display: none;">
+        <summary style="cursor: pointer; color: var(--muted); font-size: 14px;">
+          🔧 API Configuration (Admin)
+        </summary>
+        <div style="margin-top: 10px; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--outline);">
+          <p style="margin: 0 0 15px 0; color: var(--muted); font-size: 13px;">
+            Configure API keys for enhanced security analysis. Get keys from:
+            <a href="https://www.virustotal.com" target="_blank" style="color: var(--accent);">VirusTotal</a>,
+            <a href="https://email-validator.net" target="_blank" style="color: var(--accent);">Email Validator</a>,
+            <a href="https://urlscan.io" target="_blank" style="color: var(--accent);">URLScan</a>,
+            <a href="https://www.abuseipdb.com" target="_blank" style="color: var(--accent);">AbuseIPDB</a>
+          </p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+            <div>
+              <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted);">VirusTotal API Key:</label>
+              <input type="password" id="vtApiKey" placeholder="Enter VirusTotal API key" style="width: 100%; padding: 8px; background: transparent; border: 1px solid var(--outline); border-radius: 4px; color: var(--accent); font-size: 12px;">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted);">Email Validator API Key:</label>
+              <input type="password" id="emailApiKey" placeholder="Enter Email Validator API key" style="width: 100%; padding: 8px; background: transparent; border: 1px solid var(--outline); border-radius: 4px; color: var(--accent); font-size: 12px;">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted);">URLScan API Key:</label>
+              <input type="password" id="urlscanApiKey" placeholder="Enter URLScan API key" style="width: 100%; padding: 8px; background: transparent; border: 1px solid var(--outline); border-radius: 4px; color: var(--accent); font-size: 12px;">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted);">AbuseIPDB API Key:</label>
+              <input type="password" id="abuseipdbApiKey" placeholder="Enter AbuseIPDB API key" style="width: 100%; padding: 8px; background: transparent; border: 1px solid var(--outline); border-radius: 4px; color: var(--accent); font-size: 12px;">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button type="button" id="saveApiKeys" style="padding: 8px 15px; background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; cursor: pointer; font-size: 12px;">Save Keys</button>
+            <button type="button" id="clearApiKeys" style="padding: 8px 15px; background: transparent; border: 1px solid #ff6b6b; color: #ff6b6b; border-radius: 4px; cursor: pointer; font-size: 12px;">Clear All</button>
+            <button type="button" id="showApiStatus" style="padding: 8px 15px; background: transparent; border: 1px solid var(--muted); color: var(--muted); border-radius: 4px; cursor: pointer; font-size: 12px;">Check Status</button>
+          </div>
+
+          <div id="apiStatus" style="margin-top: 10px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 4px; font-size: 11px; color: var(--muted);"></div>
+        </div>
+      </details>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/toxicity@1.2.2/dist/toxicity.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/universal-sentence-encoder@1.3.3/dist/universal-sentence-encoder.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+    <script src="security-apis.js"></script>
+    <script src="ml-service.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
